@@ -1,0 +1,6 @@
+{
+  "name": "고강선사유적체험관 : 시간을 넘어 사라진 유물",
+  "description": "부천 고강선사유적체험관을 배경으로 한 몰입형 역사 미스터리 타임슬립 방탈출 웹게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
