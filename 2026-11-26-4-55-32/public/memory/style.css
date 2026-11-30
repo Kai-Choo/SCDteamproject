@@ -70,3 +70,8 @@ main:has(.welcome-panel)::before,main:has(.board)::before{display:none}
 @media(max-aspect-ratio:1/1){.collection-item{min-height:29vw}.collection-item .artifact-photo{height:18vw}}
 .panel:has(.collection) h2{font-size:3.6cqw}
 @media(max-aspect-ratio:1/1){.panel:has(.collection) h2{font-size:7vw}}
+.portal-home{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:10;width:40px;height:40px;display:grid;place-items:center;border:2px solid #fffdf2;border-radius:50%;background:#ba8050;color:#fffaf0;box-shadow:0 3px 0 #8c5936;text-decoration:none;touch-action:manipulation;transition:background .2s,transform .2s}
+.portal-home:hover{background:#a86f43;transform:translateY(-1px)}
+.portal-home:focus-visible{outline:4px solid #4b8874;outline-offset:3px}
+.portal-home svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body:has(.welcome-panel) .portal-home{top:calc((100svh - min(56.28vw,100svh))/2 + max(12px,env(safe-area-inset-top)));left:calc((100vw - min(100vw,177.69svh))/2 + max(12px,env(safe-area-inset-left)))}

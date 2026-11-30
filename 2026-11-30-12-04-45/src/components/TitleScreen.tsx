@@ -44,7 +44,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             sound.playClick();
             onReturnToPortal();
           }}
-          className="absolute left-[6%] top-[8%] z-30 px-3 py-2 rounded-xl bg-[#fff8eb] hover:bg-white border-2 border-[#4d2810] text-[#4d2810] font-bold text-xs shadow-[0_3px_0_#4d2810] active:translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
+          className="absolute left-[6%] top-[8%] z-30 origin-top-left scale-50 px-3 py-2 rounded-xl bg-[#fff8eb] hover:bg-white border-2 border-[#4d2810] text-[#4d2810] font-bold text-xs shadow-[0_3px_0_#4d2810] active:translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>홈으로 돌아가기</span>

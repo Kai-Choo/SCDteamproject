@@ -100,21 +100,14 @@ export const StoneKnifeThumbnail: React.FC = () => {
 
 // 4. 고강선사유적 기억 찾기 썸네일
 export const MemoryMatchThumbnail: React.FC = () => (
-  <div className="w-full h-full relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#CFFAFE] via-[#A5F3FC] to-[#06B6D4]/30 select-none rounded-xl">
-    <div className="flex items-center gap-2 z-10">
-      <div className="w-10 h-14 rounded-xl bg-white border-2 border-[#0891B2] flex items-center justify-center shadow-md rotate-[-8deg] p-1.5">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#D97706" stroke="#78350F" strokeWidth="1.5">
-          <path d="M5 5h14l-2 13a4 4 0 0 1-4 3h-2a4 4 0 0 1-4-3L5 5z" />
-          <line x1="7" y1="9" x2="17" y2="9" stroke="#78350F" strokeWidth="1" />
-        </svg>
-      </div>
-      <div className="w-10 h-14 rounded-xl bg-white border-2 border-[#0891B2] flex items-center justify-center shadow-md rotate-[8deg] p-1.5">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#D97706" stroke="#78350F" strokeWidth="1.5">
-          <path d="M5 5h14l-2 13a4 4 0 0 1-4 3h-2a4 4 0 0 1-4-3L5 5z" />
-          <line x1="7" y1="9" x2="17" y2="9" stroke="#78350F" strokeWidth="1" />
-        </svg>
-      </div>
-    </div>
+  <div className="w-full h-full relative overflow-hidden flex items-center justify-center bg-[#0f766e] select-none rounded-xl group">
+    <img
+      src={publicAsset('/assets/thumbnails/memory_match_game.png')}
+      alt="고강선사유적 기억 찾기"
+      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+      loading="eager"
+    />
+    <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-xl pointer-events-none" />
   </div>
 );
 
