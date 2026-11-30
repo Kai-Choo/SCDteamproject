@@ -538,18 +538,21 @@
 .animate-dino-roam-1 {
   position: absolute;
   animation: dinoRoamGreen 22s ease-in-out infinite;
+  animation-direction: reverse;
   will-change: left, transform;
 }
 
 .animate-dino-roam-2 {
   position: absolute;
   animation: dinoRoamAmber 16s ease-in-out infinite 1s;
+  animation-direction: reverse;
   will-change: left, transform;
 }
 
 .animate-dino-roam-3 {
   position: absolute;
   animation: dinoRoamBlue 19s ease-in-out infinite 2s;
+  animation-direction: reverse;
   will-change: left, transform;
 }
 
