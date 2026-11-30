@@ -50,6 +50,21 @@ export const Stage1Lab: React.FC<Stage1LabProps> = ({
   const lastBrushSoundTime = useRef(0);
   const lastMouseX = useRef(0);
 
+  const getLocalPosition = (clientX: number, clientY: number) => {
+    const container = containerRef.current;
+    if (!container) return null;
+
+    const rect = container.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return null;
+
+    return {
+      x: (clientX - rect.left) * (container.offsetWidth / rect.width),
+      y: (clientY - rect.top) * (container.offsetHeight / rect.height),
+      width: container.offsetWidth,
+      height: container.offsetHeight
+    };
+  };
+
   const sweepPottery = (x: number, y: number) => {
     const now = Date.now();
     if (now - lastBrushSoundTime.current > 130) {
@@ -68,11 +83,10 @@ export const Stage1Lab: React.FC<Stage1LabProps> = ({
   };
 
   const handleContainerMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isHoldingBrush || hasCleanedPottery || !containerRef.current) return;
-
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    if (!isHoldingBrush || hasCleanedPottery) return;
+    const position = getLocalPosition(e.clientX, e.clientY);
+    if (!position) return;
+    const { x, y, width, height } = position;
     setBrushPos({ x, y });
 
     if (e.clientX > lastMouseX.current) {
@@ -82,8 +96,8 @@ export const Stage1Lab: React.FC<Stage1LabProps> = ({
     }
     lastMouseX.current = e.clientX;
 
-    const pctX = (x / rect.width) * 100;
-    const pctY = (y / rect.height) * 100;
+    const pctX = (x / width) * 100;
+    const pctY = (y / height) * 100;
     if (pctX >= 45 && pctX <= 68 && pctY >= 40 && pctY <= 78) {
       sweepPottery(x, y);
     }
@@ -94,19 +108,17 @@ export const Stage1Lab: React.FC<Stage1LabProps> = ({
     if (hasCleanedPottery) return;
     sound.playClick();
     setIsHoldingBrush(true);
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      setBrushPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    }
+    const position = getLocalPosition(e.clientX, e.clientY);
+    if (position) setBrushPos({ x: position.x, y: position.y });
   };
 
   const handleTapPottery = (e: React.MouseEvent) => {
-    if (hasCleanedPottery || !containerRef.current) return;
+    if (hasCleanedPottery) return;
     if (!isHoldingBrush) {
       setIsHoldingBrush(true);
     }
-    const rect = containerRef.current.getBoundingClientRect();
-    sweepPottery(e.clientX - rect.left, e.clientY - rect.top);
+    const position = getLocalPosition(e.clientX, e.clientY);
+    if (position) sweepPottery(position.x, position.y);
   };
 
   const triggerRelicDrop = () => {

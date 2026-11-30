@@ -15,7 +15,17 @@ import { HintModal } from './components/HintModal';
 import { SettingsModal } from './components/SettingsModal';
 import { GoogleDriveModal } from './components/GoogleDriveModal';
 
+const GAME_CANVAS_WIDTH = 1280;
+const GAME_CANVAS_HEIGHT = 720;
+
+const getGameScale = () => {
+  const width = window.visualViewport?.width ?? window.innerWidth;
+  const height = window.visualViewport?.height ?? window.innerHeight;
+  return Math.min(width / GAME_CANVAS_WIDTH, height / GAME_CANVAS_HEIGHT);
+};
+
 export default function App() {
+  const [gameScale, setGameScale] = useState(getGameScale);
   const [gameState, setGameState] = useState<GameSaveData>(() => {
     const loaded = StorageService.loadGame();
     // Normalize item names if saved previously with older labels
@@ -50,6 +60,16 @@ export default function App() {
   const [currentDialogue, setCurrentDialogue] = useState<string>(
     '조심해서 살펴봐야겠다... 함부로 만지면 안 되겠는 걸..'
   );
+
+  useEffect(() => {
+    const updateScale = () => setGameScale(getGameScale());
+    window.addEventListener('resize', updateScale);
+    window.visualViewport?.addEventListener('resize', updateScale);
+    return () => {
+      window.removeEventListener('resize', updateScale);
+      window.visualViewport?.removeEventListener('resize', updateScale);
+    };
+  }, []);
 
   // Play time tick
   useEffect(() => {
@@ -147,7 +167,11 @@ export default function App() {
   const hasSavedGame = gameState.inventory.length > 1 || gameState.currentStage !== 'STAGE_1_LAB' || gameState.playTimeSeconds > 5;
 
   return (
-    <div className="w-screen h-screen overflow-hidden bg-[#efe6d2] text-[#3d1c06] flex flex-col font-sans select-none relative">
+    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#efe6d2]">
+      <div
+        className="relative w-[1280px] h-[720px] shrink-0 overflow-hidden bg-[#efe6d2] text-[#3d1c06] flex flex-col font-sans select-none"
+        style={{ transform: `scale(${gameScale})`, transformOrigin: 'center center' }}
+      >
       {/* View Routing */}
       {isPlayingPrologue ? (
         <IntroPrologue onComplete={handleCompletePrologue} />
@@ -340,6 +364,7 @@ export default function App() {
           StorageService.saveGame(loadedData);
         }}
       />
+      </div>
     </div>
   );
 }
