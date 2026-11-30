@@ -26,10 +26,30 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#dff2ff] flex flex-col justify-between p-5 sm:p-8 lg:p-10 select-none">
       {/* Cute 2D Storybook Background */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url('${imageUrl('cute_title_bg_1795598616177.jpg')}')` }}
-      />
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Crop the source artwork's extra left padding before centering it. */}
+        <div
+          className="absolute inset-y-0 bg-cover bg-center"
+          style={{
+            left: '-36px',
+            width: 'calc(100% + 36px)',
+            backgroundImage: `url('${imageUrl('cute_title_bg_1795598616177.jpg')}')`,
+          }}
+        />
+      </div>
+
+      {onReturnToPortal && (
+        <button
+          onClick={() => {
+            sound.playClick();
+            onReturnToPortal();
+          }}
+          className="absolute left-[6%] top-[8%] z-30 px-3 py-2 rounded-xl bg-[#fff8eb] hover:bg-white border-2 border-[#4d2810] text-[#4d2810] font-bold text-xs shadow-[0_3px_0_#4d2810] active:translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>홈으로 돌아가기</span>
+        </button>
+      )}
 
       {/* Title */}
       <div className="relative z-20 flex flex-col items-center text-center pt-12">
