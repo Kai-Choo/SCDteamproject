@@ -32,6 +32,8 @@ export default function App() {
     return { ...loaded, inventory: sanitizedInventory };
   });
   const [isTitleMenu, setIsTitleMenu] = useState<boolean>(true);
+  const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+  const portalReturnUrl = returnTo?.startsWith(`${window.location.origin}/`) ? returnTo : undefined;
 
   const [isPlayingPrologue, setIsPlayingPrologue] = useState<boolean>(false);
   const [isCluesOpen, setIsCluesOpen] = useState(false);
@@ -157,6 +159,7 @@ export default function App() {
             onResumeGame={handleResumeGame}
             onOpenArchive={() => setIsCluesOpen(true)}
             onOpenDrive={() => setIsDriveOpen(true)}
+            onReturnToPortal={portalReturnUrl ? () => window.location.assign(portalReturnUrl) : undefined}
           />
         </div>
       ) : gameState.currentStage === 'ENDING' ? (
@@ -190,6 +193,7 @@ export default function App() {
             onOpenDrive={() => setIsDriveOpen(true)}
             onResetToBeginning={handleResetGame}
             onReturnToTitle={() => setIsTitleMenu(true)}
+            onReturnToPortal={portalReturnUrl ? () => window.location.assign(portalReturnUrl) : undefined}
             isSfxMuted={gameState.isSoundMuted}
             onToggleSound={() => {
               const next = !gameState.isSoundMuted;

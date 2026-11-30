@@ -3,6 +3,7 @@ import { sound } from '../services/soundService';
 import { InventoryItem, ClueItem } from '../types/game';
 import { HotspotMarker } from './HotspotMarker';
 import { AmbientStageEffects } from './AmbientStageEffects';
+import { imageUrl } from '../utils/imageAssets';
 import { CheckCircle2, X, Compass, Sparkles, Sun } from 'lucide-react';
 
 interface Stage4AltarProps {
@@ -115,7 +116,7 @@ export const Stage4Altar: React.FC<Stage4AltarProps> = ({
       {/* Background Room View: Ancient Concentric Stone Altar on Mountain Peak */}
       <div 
         className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-        style={{ backgroundImage: `url('/src/assets/images/prehistoric_ritual_altar_1790923421228.jpg')` }}
+        style={{ backgroundImage: `url('${imageUrl('prehistoric_ritual_altar_1790923421228.jpg')}')` }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
       <AmbientStageEffects theme="altar" />

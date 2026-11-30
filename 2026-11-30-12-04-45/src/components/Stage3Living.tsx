@@ -3,6 +3,7 @@ import { sound } from '../services/soundService';
 import { InventoryItem, ClueItem } from '../types/game';
 import { HotspotMarker } from './HotspotMarker';
 import { AmbientStageEffects } from './AmbientStageEffects';
+import { imageUrl } from '../utils/imageAssets';
 import { CheckCircle2, X, Hammer, Layers, Key } from 'lucide-react';
 
 interface Stage3LivingProps {
@@ -119,7 +120,7 @@ export const Stage3Living: React.FC<Stage3LivingProps> = ({
       {/* Background Room View: Stone Craftsman Workshop */}
       <div 
         className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-        style={{ backgroundImage: `url('/src/assets/images/craftsman_bench_view_1790926153534.jpg')` }}
+        style={{ backgroundImage: `url('${imageUrl('craftsman_bench_view_1790926153534.jpg')}')` }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
       <AmbientStageEffects theme="workshop" />

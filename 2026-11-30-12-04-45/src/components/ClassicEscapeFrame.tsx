@@ -14,6 +14,7 @@ interface ClassicEscapeFrameProps {
   onOpenDrive?: () => void;
   onResetToBeginning?: () => void;
   onReturnToTitle?: () => void;
+  onReturnToPortal?: () => void;
   isSfxMuted: boolean;
   onToggleSound: () => void;
   onNavigatePrev?: () => void;
@@ -30,6 +31,7 @@ export const ClassicEscapeFrame: React.FC<ClassicEscapeFrameProps> = ({
   onOpenDrive,
   onResetToBeginning,
   onReturnToTitle,
+  onReturnToPortal,
   isSfxMuted,
   onToggleSound,
   children,
@@ -93,6 +95,21 @@ export const ClassicEscapeFrame: React.FC<ClassicEscapeFrameProps> = ({
             >
               <Home className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">메인</span>
+            </button>
+          )}
+
+          {onReturnToPortal && (
+            <button
+              onClick={() => {
+                sound.playClick();
+                onReturnToPortal();
+              }}
+              className="px-2 py-1 rounded-xl bg-[#fff4d6] hover:bg-white border border-[#4d2810] text-[#4d2810] text-xs font-bold flex items-center gap-1 cursor-pointer"
+              title="포털 홈으로 돌아가기"
+              aria-label="포털 홈으로 돌아가기"
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">홈</span>
             </button>
           )}
         </div>

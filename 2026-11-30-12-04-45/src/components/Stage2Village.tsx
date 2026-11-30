@@ -3,6 +3,7 @@ import { sound } from '../services/soundService';
 import { InventoryItem, ClueItem } from '../types/game';
 import { HotspotMarker } from './HotspotMarker';
 import { AmbientStageEffects } from './AmbientStageEffects';
+import { imageUrl } from '../utils/imageAssets';
 import { ArrowLeft, CheckCircle2, X, Key, Lock, Unlock, Eye, Sparkles } from 'lucide-react';
 
 interface Stage2VillageProps {
@@ -251,7 +252,7 @@ export const Stage2Village: React.FC<Stage2VillageProps> = ({
         <>
           <div 
             className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-            style={{ backgroundImage: `url('/src/assets/images/umjib_interior_view_1790926115968.jpg')` }}
+            style={{ backgroundImage: `url('${imageUrl('umjib_interior_view_1790926115968.jpg')}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
           <AmbientStageEffects theme="workshop" />
@@ -349,7 +350,7 @@ export const Stage2Village: React.FC<Stage2VillageProps> = ({
         <>
           <div 
             className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-            style={{ backgroundImage: `url('/src/assets/images/prehistoric_village_scene_1790923408627.jpg')` }}
+            style={{ backgroundImage: `url('${imageUrl('prehistoric_village_scene_1790923408627.jpg')}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
           <AmbientStageEffects theme="village" />
@@ -422,7 +423,7 @@ export const Stage2Village: React.FC<Stage2VillageProps> = ({
         <>
           <div 
             className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-            style={{ backgroundImage: `url('/src/assets/images/storage_pit_detail_1790926129790.jpg')` }}
+            style={{ backgroundImage: `url('${imageUrl('storage_pit_detail_1790926129790.jpg')}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
           <AmbientStageEffects theme="village" />
@@ -471,7 +472,7 @@ export const Stage2Village: React.FC<Stage2VillageProps> = ({
         <>
           <div 
             className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-            style={{ backgroundImage: `url('/src/assets/images/forest_trail_footprints_1790926142083.jpg')` }}
+            style={{ backgroundImage: `url('${imageUrl('forest_trail_footprints_1790926142083.jpg')}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
           <AmbientStageEffects theme="village" />

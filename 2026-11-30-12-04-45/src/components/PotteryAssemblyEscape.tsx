@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { sound } from '../services/soundService';
 import { ItemIcon } from './ItemIcon';
+import { imageUrl } from '../utils/imageAssets';
 import { Sparkles, X } from 'lucide-react';
 
 interface PotteryAssemblyEscapeProps {
@@ -63,7 +64,7 @@ export const PotteryAssemblyEscape: React.FC<PotteryAssemblyEscapeProps> = ({
       {/* Sky Altar Mountain Backdrop */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-35"
-        style={{ backgroundImage: `url('/src/assets/images/cute_prehistoric_village_1795598617747.jpg')` }}
+        style={{ backgroundImage: `url('${imageUrl('cute_prehistoric_village_1795598617747.jpg')}')` }}
       />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,248,224,0.88)_0%,rgba(226,243,255,0.78)_100%)] pointer-events-none" />
 

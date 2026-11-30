@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { sound } from '../services/soundService';
 import { InventoryItem, ClueItem } from '../types/game';
+import { imageUrl } from '../utils/imageAssets';
 
 interface Stage1LabProps {
   onStageComplete: (reward: InventoryItem, newClues: ClueItem[]) => void;
@@ -174,7 +175,7 @@ export const Stage1Lab: React.FC<Stage1LabProps> = ({
       {/* Cute 2D Storybook Excavation Illustration */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url('/src/assets/images/cute_excavation_site_1795598618116.jpg')` }}
+        style={{ backgroundImage: `url('${imageUrl('cute_excavation_site_1795598618116.jpg')}')` }}
       />
 
       {/* Clickable Brush Pickup Area (aligned right over the cute illustrated brush on the sand pit) */}

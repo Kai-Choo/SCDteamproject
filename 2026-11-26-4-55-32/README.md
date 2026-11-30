@@ -49,6 +49,7 @@ npm install
 # 처음 실행할 때 각 게임의 의존성도 설치
 npm --prefix ../ArrowGame-main install
 npm --prefix ../Kokang2-main install
+npm --prefix ../2026-11-30-12-04-45 install --legacy-peer-deps --no-package-lock
 
 # 포털과 연결된 모든 게임을 한 주소에서 실행
 npm run dev
@@ -60,6 +61,6 @@ npm run build
 npm run build:pages
 ```
 
-`npm run dev`는 활게임, 반달돌칼 수확게임, 토기 조각 맞추기 게임을 먼저 빌드한 뒤 포털의 같은 호스트에서 제공합니다. 각 게임은 `/ArrowGame/`, `/Kokang2/`, `/Pottery/` 경로로 열립니다.
+`npm run dev`는 활게임, 반달돌칼 수확게임, 방탈출 게임, 토기 조각 맞추기 게임을 먼저 빌드한 뒤 포털의 같은 호스트에서 제공합니다. 각 게임은 `/ArrowGame/`, `/Kokang2/`, `/EscapeRoom/index.html`, `/Pottery/` 경로로 열립니다. 포털의 '방탈출 게임' 카드를 누르면 새 방탈출 앱이 열리고, 시작 화면의 '포털로 돌아가기' 또는 게임 플레이 화면 상단의 '홈' 버튼으로 포털에 돌아올 수 있습니다.
 
 `main` 브랜치에 푸시하면 GitHub Actions가 GitHub Pages용으로 빌드하고 배포합니다: <https://kai-choo.github.io/SCDteamproject/>.

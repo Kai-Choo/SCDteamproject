@@ -6,6 +6,7 @@ import { ItemIcon } from './ItemIcon';
 import { BoarHuntMiniGame } from './BoarHuntMiniGame';
 import { ShardMissionModal, QuizMissionId } from './ShardMissionModal';
 import { PotteryAssemblyEscape } from './PotteryAssemblyEscape';
+import { imageUrl } from '../utils/imageAssets';
 import { Check, Sparkles, ChevronRight } from 'lucide-react';
 
 interface PrehistoricWorldEscapeProps {
@@ -473,7 +474,7 @@ export const PrehistoricWorldEscape: React.FC<PrehistoricWorldEscapeProps> = ({
         <>
           <div
             className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-            style={{ backgroundImage: `url('/src/assets/images/cute_prehistoric_village_1795598617747.jpg')` }}
+            style={{ backgroundImage: `url('${imageUrl('cute_prehistoric_village_1795598617747.jpg')}')` }}
           />
           <AmbientStageEffects theme="village" />
 

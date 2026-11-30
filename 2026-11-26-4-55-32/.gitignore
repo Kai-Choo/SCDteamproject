@@ -5,6 +5,7 @@ coverage/
 /public/ArrowGame/
 /public/Kokang2/
 /public/Pottery/
+/public/EscapeRoom/
 .DS_Store
 *.log
 .env*

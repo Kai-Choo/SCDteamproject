@@ -3,6 +3,7 @@ import { sound } from '../services/soundService';
 import { InventoryItem } from '../types/game';
 import { HotspotMarker } from './HotspotMarker';
 import { AmbientStageEffects } from './AmbientStageEffects';
+import { imageUrl } from '../utils/imageAssets';
 import { Sparkles, Compass, Landmark, Zap, X } from 'lucide-react';
 
 interface FinalStageReturnProps {
@@ -52,7 +53,7 @@ export const FinalStageReturn: React.FC<FinalStageReturnProps> = ({
       {/* Background Room View: Dimensional Vortex at the Altar */}
       <div 
         className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-        style={{ backgroundImage: `url('/src/assets/images/prehistoric_ritual_altar_1790923421228.jpg')` }}
+        style={{ backgroundImage: `url('${imageUrl('prehistoric_ritual_altar_1790923421228.jpg')}')` }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none" />
       <AmbientStageEffects theme="portal" />

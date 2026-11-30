@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { sound } from '../services/soundService';
 import { ItemIcon } from './ItemIcon';
+import { imageUrl } from '../utils/imageAssets';
 import { Clock, RotateCcw, Sparkles, Eye } from 'lucide-react';
 
 interface EndingScreenProps {
@@ -423,7 +424,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
         <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
           <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-[3px] border-[#4d2810] bg-[#fff4d6] shadow-md shrink-0">
             <img
-              src="/src/assets/images/cute_explorer_avatar_1795598616698.jpg"
+              src={imageUrl('cute_explorer_avatar_1795598616698.jpg')}
               alt="탐험가"
               className="w-full h-full object-cover"
             />

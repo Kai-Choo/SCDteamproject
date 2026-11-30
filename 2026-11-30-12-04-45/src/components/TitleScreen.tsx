@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { sound } from '../services/soundService';
+import { imageUrl } from '../utils/imageAssets';
 import { GameGuideModal } from './GameGuideModal';
-import { Play, HelpCircle, BookOpen, RotateCw } from 'lucide-react';
+import { Play, HelpCircle, BookOpen, RotateCw, ArrowLeft } from 'lucide-react';
 
 interface TitleScreenProps {
   hasSavedGame: boolean;
@@ -9,6 +10,7 @@ interface TitleScreenProps {
   onResumeGame: () => void;
   onOpenArchive: () => void;
   onOpenDrive?: () => void;
+  onReturnToPortal?: () => void;
 }
 
 export const TitleScreen: React.FC<TitleScreenProps> = ({
@@ -17,6 +19,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onResumeGame,
   onOpenArchive,
   onOpenDrive,
+  onReturnToPortal,
 }) => {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
@@ -25,7 +28,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       {/* Cute 2D Storybook Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url('/src/assets/images/cute_title_bg_1795598616177.jpg')` }}
+        style={{ backgroundImage: `url('${imageUrl('cute_title_bg_1795598616177.jpg')}')` }}
       />
 
       {/* Top Wooden Badges + Title Banner matching reference layout */}
@@ -60,7 +63,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         <div className="hidden xs:flex sm:flex items-end">
           <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-3xl overflow-hidden border-4 border-[#4d2810] bg-[#fff4d6] shadow-xl -rotate-2">
             <img
-              src="/src/assets/images/cute_explorer_avatar_1795598616698.jpg"
+              src={imageUrl('cute_explorer_avatar_1795598616698.jpg')}
               alt="탐험가 캐릭터"
               className="w-full h-full object-cover"
             />
@@ -115,6 +118,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               <BookOpen className="w-3.5 h-3.5" />
               <span>유적 아카이브</span>
             </button>
+
+            {onReturnToPortal && (
+              <button
+                onClick={() => {
+                  sound.playClick();
+                  onReturnToPortal();
+                }}
+                className="px-3 py-2 rounded-xl bg-[#fff8eb] hover:bg-white border-2 border-[#4d2810] text-[#4d2810] font-bold text-xs shadow-[0_3px_0_#4d2810] active:translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>포털로 돌아가기</span>
+              </button>
+            )}
 
             {onOpenDrive && (
               <button

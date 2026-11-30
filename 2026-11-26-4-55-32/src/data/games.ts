@@ -1,5 +1,6 @@
 import { GameMetadata } from '../types/game';
 import { publicAsset } from '@/utils/publicAsset';
+import escapeRoomThumbnail from './escape_room_game_.png';
 
 export const GAMES_DATA: GameMetadata[] = [
   {
@@ -38,7 +39,7 @@ export const GAMES_DATA: GameMetadata[] = [
     targetAge: '초등 3학년 이상',
     difficulty: '도전',
     color: '#C2410C',
-    thumbnailUrl: publicAsset('C:\Users\user\Documents\GitHub\SCDteamproject\2026-11-26-4-55-32\src\data'),
+    thumbnailUrl: escapeRoomThumbnail,
     tags: ['미스터리', '움집 탐험', '암호 해독', '스토리형']
   },
   {

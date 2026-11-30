@@ -10,6 +10,7 @@ const portalBase = process.argv.includes('--pages') ? '/SCDteamproject/' : '/';
 const viteBuilds = [
   {name: 'ArrowGame', root: join(workspaceRoot, 'ArrowGame-main')},
   {name: 'Kokang2', root: join(workspaceRoot, 'Kokang2-main')},
+  {name: 'EscapeRoom', root: join(workspaceRoot, '2026-11-30-12-04-45')},
 ];
 
 for (const game of viteBuilds) {

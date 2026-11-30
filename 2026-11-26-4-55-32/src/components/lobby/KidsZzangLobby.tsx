@@ -92,7 +92,8 @@ export const KidsZzangLobby: React.FC<KidsZzangLobbyProps> = ({ onStartGame }) =
       badge: '미스터리',
       badgeColor: 'bg-[#E11D48]',
       badgeBorderColor: 'border-[#9F1239]',
-      thumbnail: <EscapeRoomThumbnail />
+      thumbnail: <EscapeRoomThumbnail />,
+      externalRoute: { path: '/EscapeRoom/index.html' }
     },
     {
       id: 'custom-bow',
