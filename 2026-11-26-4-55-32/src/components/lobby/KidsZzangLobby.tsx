@@ -119,7 +119,8 @@ export const KidsZzangLobby: React.FC<KidsZzangLobbyProps> = ({ onStartGame }) =
       badge: '기억력!',
       badgeColor: 'bg-[#0891B2]',
       badgeBorderColor: 'border-[#155E75]',
-      thumbnail: <MemoryMatchThumbnail />
+      thumbnail: <MemoryMatchThumbnail />,
+      externalRoute: { path: '/memory/index.html' }
     }
   ];
 
