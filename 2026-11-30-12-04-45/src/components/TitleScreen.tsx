@@ -31,17 +31,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         style={{ backgroundImage: `url('${imageUrl('cute_title_bg_1795598616177.jpg')}')` }}
       />
 
-      {/* Top Wooden Badges + Title Banner matching reference layout */}
-      <div className="relative z-20 flex flex-col items-center text-center pt-1 sm:pt-2">
-        <div className="w-full flex items-center justify-between px-1 mb-2">
-          <span className="px-4 py-1.5 rounded-full bg-[#8c5228] border-2 border-[#4d2810] text-[#fff6dc] text-xs sm:text-base font-black shadow-md">
-            부천
-          </span>
-          <span className="px-4 py-1.5 rounded-full bg-[#8c5228] border-2 border-[#4d2810] text-[#fff6dc] text-xs sm:text-base font-black shadow-md">
-            청동기시대
-          </span>
-        </div>
-
+      {/* Title */}
+      <div className="relative z-20 flex flex-col items-center text-center pt-12">
         <h1
           className="font-cute text-3xl sm:text-5xl lg:text-6xl font-black tracking-normal text-[#ffca58] leading-tight"
           style={{
@@ -60,8 +51,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       {/* Bottom Row: Cute Explorer Character on Left + Playful Wooden Action Buttons on Right */}
       <div className="relative z-20 flex items-end justify-between gap-4 pb-1">
         {/* Cute Chibi Explorer Portrait */}
-        <div className="hidden xs:flex sm:flex items-end">
-          <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-3xl overflow-hidden border-4 border-[#4d2810] bg-[#fff4d6] shadow-xl -rotate-2">
+        <div className="flex items-end ml-14 sm:ml-8 mb-4">
+          <div className="w-44 h-44 rounded-3xl overflow-hidden border-4 border-[#4d2810] bg-[#fff4d6] shadow-xl -rotate-2">
             <img
               src={imageUrl('cute_explorer_avatar_1795598616698.jpg')}
               alt="탐험가 캐릭터"
