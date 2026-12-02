@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { sound } from '../services/soundService';
 import { ItemIcon } from './ItemIcon';
 import { imageUrl } from '../utils/imageAssets';
-import { Clock, RotateCcw, Sparkles, Eye } from 'lucide-react';
+import { Clock, Home, RotateCcw, Sparkles, Eye } from 'lucide-react';
 
 interface EndingScreenProps {
   playTimeSeconds: number;
   cluesCount: number;
   hintsUsedCount: number;
   onRestartGame: () => void;
+  onReturnToPortal?: () => void;
 }
 
 export const EndingScreen: React.FC<EndingScreenProps> = ({
   playTimeSeconds,
   onRestartGame,
+  onReturnToPortal,
 }) => {
   const [showResultModal, setShowResultModal] = useState(false);
 
@@ -470,6 +472,20 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
             <RotateCcw className="w-4 h-4" />
             <span>다시하기</span>
           </button>
+          {onReturnToPortal && (
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                onReturnToPortal();
+              }}
+              aria-label="메인 홈으로 돌아가기"
+              title="메인 홈으로 돌아가기"
+              className="w-12 h-12 aspect-square p-0 rounded-2xl bg-[#fffaf0] hover:bg-white text-[#4d2810] border-[3px] border-[#4d2810] shadow-[0_4px_0_#4d2810] active:translate-y-0.5 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+            >
+              <Home className="w-5 h-5" />
+            </button>
+          )}
         </div>
       </div>
     </div>

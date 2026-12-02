@@ -193,6 +193,7 @@ export default function App() {
             cluesCount={gameState.clues.length}
             hintsUsedCount={gameState.hintsUsedCount}
             onRestartGame={handleStartNewGame}
+            onReturnToPortal={portalReturnUrl ? () => window.location.assign(portalReturnUrl) : undefined}
           />
         </div>
       ) : (
