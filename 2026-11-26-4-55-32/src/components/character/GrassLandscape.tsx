@@ -47,12 +47,12 @@ export const GrassLandscape: React.FC = () => {
       <div className="absolute bottom-0 inset-x-0 h-2 bg-[#D8C7B0] border-t-2 border-[#BFAEA0] z-20" />
 
       {/* 3. Foreground Cartoon Grass Blades (Overlapping dinosaur feet and baseline) */}
-      <div className="w-full flex items-end justify-between -mb-0.5 px-0.5 z-25 overflow-hidden">
-        {Array.from({ length: 7 }).map((_, i) => (
+      <div className="w-full flex flex-nowrap items-end -mb-0.5 px-0.5 z-25 overflow-hidden">
+        {Array.from({ length: 64 }).map((_, i) => (
           <svg
             key={i}
             viewBox="0 0 200 65"
-            className="h-8 sm:h-10 flex-1 max-w-[130px] drop-shadow-xs"
+            className="h-8 sm:h-10 w-[130px] flex-none drop-shadow-xs"
             preserveAspectRatio="none"
           >
             {/* Outer Grass Layer */}
