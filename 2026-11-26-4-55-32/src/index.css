@@ -16,6 +16,7 @@
   body {
     background-color: #F7F3EB;
     color: #382A1E;
+    cursor: url('./assets/stone-knife-cursor.png') 9 1, auto;
     font-family: 'NanumSquareRound', 'Gowun Dodum', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     user-select: none;
     -webkit-user-select: none;
@@ -26,6 +27,10 @@
 }
 
 @layer utilities {
+  .cursor-pointer {
+    cursor: url('./assets/stone-knife-cursor.png') 9 1, pointer;
+  }
+
   .text-xs {
     font-size: clamp(0.875rem, 1vw, 1rem);
     line-height: 1.45;
