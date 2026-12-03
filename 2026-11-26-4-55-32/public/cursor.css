@@ -1,0 +1,5 @@
+*,
+*::before,
+*::after {
+  cursor: url('./assets/stone-knife-cursor.png') 9 1, auto !important;
+}

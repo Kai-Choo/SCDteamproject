@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+*,
+*::before,
+*::after {
+  cursor: url('./assets/stone-knife-cursor.png') 9 1, auto !important;
+}
+
 @layer utilities {
   .font-traditional {
     font-family: 'Gowun Batang', serif, system-ui;

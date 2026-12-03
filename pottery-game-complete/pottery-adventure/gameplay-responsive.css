@@ -1,3 +1,5 @@
+@import "../cursor.css";
+
 :root {
   --game-page-gap: clamp(12px, 2.5vmin, 28px);
 }
